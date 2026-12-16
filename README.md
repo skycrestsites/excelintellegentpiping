@@ -8,7 +8,7 @@ A hand-coded static rebuild of the Squarespace site at excelintelligentpiping.co
 npm run dev        # builds, then serves at http://localhost:8080
 ```
 
-Or run `node build.mjs` and serve the folder with any static server. Pages use clean folder URLs (`/about/`), so open them through a server, not by double-clicking the files.
+Or run `node build.mjs` and serve the `dist/` folder with any static server. Links are root-relative (`/about`, `/assets/...`), so open the pages through a server, not by double-clicking the files.
 
 ## Editing
 
@@ -22,12 +22,12 @@ Or run `node build.mjs` and serve the folder with any static server. Pages use c
 | Styles and design tokens | `assets/css/styles.css` (the `:root` variables at the top) |
 | Menu, hero text fitting, video, forms | `assets/js/main.js` |
 
-After you edit anything in `_src/` or `build.mjs`, run `node build.mjs`. It regenerates `index.html`, `<page>/index.html`, `sitemap.xml` and `robots.txt`. Never edit the generated HTML files directly, because the next build overwrites them.
+After you edit anything, run `node build.mjs`. It rebuilds the deployable site into `dist/`: `index.html`, `<page>/index.html`, `sitemap.xml`, `robots.txt` and a copy of `assets/`. `dist/` is generated and isn't committed, so make edits in `_src/` and `assets/`, never in `dist/`.
 
 ## Before going live
 
 1. **Connect the forms.** Set `FORM_ENDPOINT` at the top of `assets/js/main.js` to a form backend (Formspree, Basin, Getform, or your own API). Until you do, the Send button opens the visitor's email app with the message already filled in, addressed to info@excelloading.com.
-2. Deploy the whole folder to any static host (Netlify, Vercel, Cloudflare Pages, S3 and so on). The `_src/`, `build.mjs` and `package.json` files can stay. They are harmless.
+2. **Deploy.** Vercel is already configured: `vercel.json` sets the build command to `node build.mjs` and the output directory to `dist`, so every push to `main` redeploys. On another host (Netlify, Cloudflare Pages and so on), use the same build command and set the publish directory to `dist`.
 
 ## Design reference (measured from the original)
 

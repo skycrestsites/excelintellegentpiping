@@ -1,15 +1,17 @@
 // Builds the static pages from _src/ — no dependencies.
 //   node build.mjs
 // Edit header/footer/shared sections once in _src/partials, page bodies in
-// _src/pages, then rebuild. Output goes to index.html and <slug>/index.html
-// so URLs match the original site (/about, /contact, ...).
+// _src/pages, then rebuild. Everything deployable is written to dist/:
+// dist/index.html, dist/<slug>/index.html (so URLs match the original site:
+// /about, /contact, ...), dist/assets, sitemap.xml and robots.txt.
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const SRC = join(DIR, "_src");
+const OUT = join(DIR, "dist");
 const SITE = "https://www.excelintelligentpiping.com";
 const BRAND = "Excel Loading Intelligent Piping Division";
 
@@ -68,9 +70,12 @@ const escapeAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").repla
 
 const layout = read("layout.html");
 
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+cpSync(join(DIR, "assets"), join(OUT, "assets"), { recursive: true });
+
 for (const page of pages) {
-  const depth = page.out.split("/").length - 1;
-  const root = depth ? "../".repeat(depth) : "./";
+  const root = "/";
 
   let html = layout.replace("{{content}}", read(`pages/${page.slug}.html`));
   html = includePartials(html);
@@ -87,10 +92,10 @@ for (const page of pages) {
   const leftover = html.match(/\{\{[^}]*\}\}/);
   if (leftover) throw new Error(`Unreplaced token ${leftover[0]} in ${page.slug}`);
 
-  const outPath = join(DIR, page.out);
+  const outPath = join(OUT, page.out);
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, html);
-  console.log(`built ${page.out}`);
+  console.log(`built dist/${page.out}`);
 }
 
 // sitemap.xml
@@ -100,6 +105,6 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${pages.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
 </urlset>
 `;
-writeFileSync(join(DIR, "sitemap.xml"), sitemap);
-writeFileSync(join(DIR, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log("built sitemap.xml, robots.txt");
+writeFileSync(join(OUT, "sitemap.xml"), sitemap);
+writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log("built dist/sitemap.xml, dist/robots.txt, copied assets/");
