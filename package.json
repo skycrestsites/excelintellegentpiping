@@ -1,0 +1,9 @@
+{
+  "name": "excel-intelligent-piping",
+  "private": true,
+  "description": "Static site for Excel Loading Intelligent Piping Division",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && npx --yes serve -l 8080 ."
+  }
+}

@@ -1,0 +1,60 @@
+    <section class="hero slant has-bg" style="--hero-pb: 6.4vw">
+{{> hero-media}}
+      <div class="grid">
+        <div class="hero-copy" style="--c: 3 / 15">
+          <h1 class="hero-title">
+            <span class="fit shimmer" style="--k: .2405">Reach Out!</span>
+            <span class="fit line-2" style="--k: .0906">We’d Love To Hear From You</span>
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--dark contact-main" aria-label="Contact details and form">
+      <div class="grid">
+        <div class="contact-text" style="--c: 3 / 11">
+          <p>At <strong>Excel Loading Intelligent Piping Division</strong>, we invite you to contact us for all your piping system needs, whether it's design, installation, or ongoing maintenance. When you reach out, you’ll receive a professional and attentive response from our expert team. We’ll understand your project goals, address your questions, and deliver a customized solution along with a free quote tailored to your specifications.</p>
+          <div class="contact-lines">
+            <h4>Email Us: <a href="mailto:info@excelloading.com">info@excelloading.com</a></h4>
+            <h4>Call Us: <a href="tel:8772777287">(877) 277-7287</a></h4>
+          </div>
+        </div>
+
+        <form class="form form-card" style="--c: 12 / 23" data-form="contact" novalidate>
+          <fieldset>
+            <legend>Name</legend>
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label">First Name<span class="req">(required)</span></span>
+                <input type="text" name="first_name" autocomplete="given-name" required>
+              </label>
+              <label class="field">
+                <span class="field-label">Last Name<span class="req">(required)</span></span>
+                <input type="text" name="last_name" autocomplete="family-name" required>
+              </label>
+            </div>
+          </fieldset>
+          <label class="field">
+            <span class="field-label">Company<span class="req">(required)</span></span>
+            <input type="text" name="company" autocomplete="organization" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Phone</span>
+            <input type="tel" name="phone" autocomplete="tel">
+          </label>
+          <label class="field">
+            <span class="field-label">Email<span class="req">(required)</span></span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Message<span class="req">(required)</span></span>
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Send</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+{{> social}}

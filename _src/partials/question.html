@@ -1,0 +1,39 @@
+    <section class="question" aria-labelledby="question-title">
+      <div class="question-card has-bg">
+        <img class="bg-media" src="{{root}}assets/images/question-bg.webp" alt="" width="1920" height="1080" loading="lazy">
+        <div class="bg-overlay"></div>
+        <div class="grid grid--flush">
+          <div class="question-text" style="--c: 2 / 11">
+            <h3 id="question-title">Have a Question?</h3>
+            <p>Have a question about finding the perfect loading arm solution for your operation? Contact our expert engineering team with your project specifications and any custom requirements. We prioritize quality, safety, and service in every design to ensure your loading system meets the highest standards. Reach out now for a prompt, tailored response from Excel Loading Systems, proudly built in Cincinnati with trusted U.S.-sourced components.</p>
+          </div>
+
+          <form class="form" style="--c: 14 / 24" data-form="question" novalidate>
+            <fieldset>
+              <legend>Name</legend>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">First Name<span class="req">(required)</span></span>
+                  <input type="text" name="first_name" autocomplete="given-name" required>
+                </label>
+                <label class="field">
+                  <span class="field-label">Last Name<span class="req">(required)</span></span>
+                  <input type="text" name="last_name" autocomplete="family-name" required>
+                </label>
+              </div>
+            </fieldset>
+            <label class="field">
+              <span class="field-label">Email<span class="req">(required)</span></span>
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label class="field">
+              <span class="field-label">Message<span class="req">(required)</span></span>
+              <textarea name="message" rows="4" required></textarea>
+            </label>
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit">Send</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>

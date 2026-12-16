@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Original reference images saved from the old site (copies now live in assets/)
+/2.webp
+/5.webp
+/Excelloadingpipinglogo.webp
+/favicon.webp
+/unsplash-image-*.webp
